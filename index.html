@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3 ChatGPT Resume Cheat Codes (+ Bonus) | @kiru.tech</title>
+  <meta name="description" content="Copy-paste ChatGPT prompts for missing ATS keywords, honest STAR framework rewrites, rough ATS scoring, plus the Bonus Work Mode application pre-fill workflow." />
+  <meta name="theme-color" content="#000000" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --obsidian: #000000;
+      --graphite: #222222;
+      --surface: #121212;
+      --mint: #1DCD9F;
+      --mint-deep: #169976;
+      --white: #FFFFFF;
+      --ash: #A3A3A3;
+      --border: rgba(255, 255, 255, 0.12);
+      --border-strong: rgba(255, 255, 255, 0.22);
+      --mint-tint: rgba(29, 205, 159, 0.10);
+      --mint-border: rgba(29, 205, 159, 0.35);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --font-sans: 'Archivo', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--obsidian);
+      color: var(--white);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--obsidian);
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 48px 48px;
+      color: var(--white);
+      line-height: 1.55;
+    }
+
+    a { color: var(--mint); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .wrap { max-width: 820px; margin: 0 auto; padding: 24px 18px 64px; }
+
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; padding-bottom: 20px; margin-bottom: 28px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 14px; letter-spacing: -0.01em; color: var(--white); }
+    .brand-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--mint); flex-shrink: 0; }
+
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-family: var(--font-mono); font-size: 12px; font-weight: 500;
+      padding: 5px 10px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--surface); color: var(--ash);
+    }
+    .pill-mint { border-color: var(--mint-border); background: var(--mint-tint); color: var(--mint); }
+
+    .hero { margin-bottom: 36px; }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+
+    h1 { font-size: clamp(30px, 6vw, 46px); font-weight: 800; line-height: 1.08; letter-spacing: -0.03em; margin-bottom: 14px; color: var(--white); }
+    h1 span { color: var(--mint); }
+    .hero-sub { font-size: 16px; color: var(--ash); max-width: 650px; margin-bottom: 24px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px 20px; border-radius: var(--radius-md);
+      font-family: var(--font-sans); font-size: 15px; font-weight: 700;
+      cursor: pointer; border: 1px solid transparent;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+      text-decoration: none;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary { background: var(--mint); color: var(--obsidian); }
+    .btn-primary:hover { background: var(--mint-deep); color: var(--white); text-decoration: none; }
+    .btn-secondary { background: var(--graphite); color: var(--white); border-color: var(--border-strong); }
+    .btn-secondary:hover { background: #2b2b2b; border-color: var(--white); text-decoration: none; }
+
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 24px; }
+    .stat { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 14px; }
+    .stat-label { font-size: 11px; font-family: var(--font-mono); color: var(--ash); margin-bottom: 4px; }
+    .stat-val { font-size: 16px; font-weight: 700; color: var(--white); }
+    .stat-val.mint { color: var(--mint); }
+
+    .section { margin-bottom: 28px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 24px; }
+    .section-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+    .step-tag {
+      font-family: var(--font-mono); font-size: 12px; font-weight: 600;
+      color: var(--mint); background: var(--mint-tint); border: 1px solid var(--mint-border);
+      padding: 3px 9px; border-radius: 6px;
+    }
+
+    h2 { font-size: 21px; font-weight: 800; letter-spacing: -0.02em; color: var(--white); margin-bottom: 6px; }
+    .lead { font-size: 14.5px; color: var(--ash); margin-bottom: 16px; }
+
+    .code-card { background: var(--obsidian); border: 1px solid var(--border-strong); border-radius: var(--radius-md); overflow: hidden; margin-bottom: 14px; }
+    .code-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px; background: var(--graphite); border-bottom: 1px solid var(--border); }
+    .code-title { font-family: var(--font-mono); font-size: 12px; color: var(--ash); font-weight: 500; }
+
+    .copy-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 12px; border-radius: var(--radius-sm);
+      border: 1px solid var(--mint-border); background: var(--mint); color: var(--obsidian);
+      font-family: var(--font-sans); font-size: 12.5px; font-weight: 700;
+      cursor: pointer; white-space: nowrap; flex-shrink: 0;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .copy-btn:hover { background: var(--mint-deep); color: var(--white); }
+    .copy-btn.copied { background: var(--white); color: var(--obsidian); border-color: var(--white); }
+
+    .code-body { padding: 16px; font-family: var(--font-mono); font-size: 13.5px; line-height: 1.6; color: var(--white); white-space: pre-wrap; word-break: break-word; overflow-x: auto; }
+
+    .steps { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+    .steps li { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; color: #E5E5E5; }
+    .num {
+      width: 22px; height: 22px; border-radius: 6px;
+      background: var(--obsidian); border: 1px solid var(--border-strong);
+      color: var(--mint); font-family: var(--font-mono); font-size: 11.5px; font-weight: 700;
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px;
+    }
+    .steps strong { color: var(--white); }
+
+    .callout {
+      background: var(--obsidian); border: 1px solid var(--border);
+      border-left: 3px solid var(--mint); border-radius: var(--radius-sm);
+      padding: 12px 14px; font-size: 13.5px; color: var(--ash);
+    }
+    .callout strong { color: var(--white); }
+
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--obsidian); }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; text-align: left; }
+    th { background: var(--graphite); color: var(--white); font-weight: 700; padding: 12px 14px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    td { padding: 12px 14px; border-bottom: 1px solid var(--border); color: #E5E5E5; vertical-align: top; }
+    tr:last-child td { border-bottom: none; }
+    .yes { color: var(--mint); font-weight: 700; font-family: var(--font-mono); font-size: 12.5px; }
+    .no { color: var(--ash); font-weight: 600; font-family: var(--font-mono); font-size: 12.5px; }
+
+    footer {
+      margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; font-size: 13px; color: var(--ash);
+    }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 16px; }
+    .footer-links a { color: var(--ash); }
+    .footer-links a:hover { color: var(--mint); }
+
+    @media (max-width: 680px) {
+      .wrap { padding: 18px 14px 52px; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .section { padding: 18px; }
+      .hero-actions .btn { width: 100%; }
+      .pill { white-space: nowrap; }
+      .table-wrap { border: none; background: transparent; overflow: visible; }
+      table, thead, tbody, tr, td { display: block; width: 100%; }
+      thead { display: none; }
+      tr { background: var(--obsidian); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 12px 14px; margin-bottom: 10px; }
+      tr:last-child { margin-bottom: 0; }
+      td { padding: 4px 0; border-bottom: none; }
+      td::before { content: attr(data-label); display: block; font-family: var(--font-mono); font-size: 10.5px; color: var(--ash); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 2px; }
+      td:first-child::before { display: none; }
+      td:first-child { font-size: 15px; padding-bottom: 6px; border-bottom: 1px solid var(--border); margin-bottom: 6px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>@kiru.tech · Katalyst Productions</span>
+      </div>
+      <span class="pill pill-mint">Keyword: RESUME</span>
+    </header>
+
+    <section class="hero">
+      <div class="hero-meta">
+        <span class="pill pill-mint">Copy-Paste Prompts</span>
+        <span class="pill">3 Core + 1 Bonus</span>
+        <span class="pill">Verified Dec 30, 2026</span>
+      </div>
+      <h1>3 ChatGPT <span>resume cheat codes</span> (+ Bonus pre-fill).</h1>
+      <p class="hero-sub">
+        Run these three prompts in order inside the same ChatGPT chat — find missing ATS keywords, rewrite bullets with the STAR framework without inventing fake facts, check your rough ATS score, and optionally use Work Mode to pre-fill applications before you review and submit.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#code-1">Start with Cheat Code #1 ↓</a>
+        <a class="btn btn-secondary" href="#bonus">Jump to Bonus Work Mode ↓</a>
+      </div>
+
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-label">PROMPTS 1–3</div>
+          <div class="stat-val mint">Free ChatGPT</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">BONUS #4</div>
+          <div class="stat-val">Plus / Pro</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">FABRICATION</div>
+          <div class="stat-val">Zero Allowed</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">WORKFLOW</div>
+          <div class="stat-val">15 Mins / Role</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cheat Code 1 -->
+    <section class="section" id="code-1">
+      <div class="section-head">
+        <div>
+          <h2>Find the Missing ATS Keywords</h2>
+        </div>
+        <span class="step-tag">CHEAT CODE 01</span>
+      </div>
+      <p class="lead">
+        Paste your current resume and the exact job description into ChatGPT. This prompt finds the high-signal skills, tools, and role terms application scanners look for that your resume doesn't mention yet.
+      </p>
+
+      <div class="code-card">
+        <div class="code-bar">
+          <span class="code-title">Prompt 1 — Missing ATS Keywords Audit</span>
+          <button class="copy-btn" type="button" data-copy-target="prompt-1">Copy Prompt</button>
+        </div>
+        <pre class="code-body" id="prompt-1">I am applying for the role below. Compare my resume against the job description and identify the exact keywords, technical skills, tools, certifications, and role-specific phrases that an Applicant Tracking System (ATS) and recruiter would look for that are missing or under-emphasized in my resume.
+
+Rules:
+1. Group the missing keywords into: Must-Have Skills, Tools &amp; Tech, and Role/Domain Terms.
+2. Flag which ones I can honestly add by rephrasing experience I already have vs. genuine gaps I should not claim.
+3. Never invent experience I don't have.
+
+=== MY RESUME ===
+[PASTE YOUR RESUME HERE]
+
+=== JOB DESCRIPTION ===
+[PASTE THE JOB DESCRIPTION HERE]</pre>
+      </div>
+    </section>
+
+    <!-- Cheat Code 2 -->
+    <section class="section" id="code-2">
+      <div class="section-head">
+        <div>
+          <h2>Rewrite Bullets with the STAR Framework</h2>
+        </div>
+        <span class="step-tag">CHEAT CODE 02</span>
+      </div>
+      <p class="lead">
+        Send this in the <strong>same chat</strong> so ChatGPT remembers the target job. It turns flat job duties into proof of achievement (Situation, Task, Action, Result) while refusing to make up fake numbers.
+      </p>
+
+      <div class="code-card">
+        <div class="code-bar">
+          <span class="code-title">Prompt 2 — Honest STAR Achievement Rewrite</span>
+          <button class="copy-btn" type="button" data-copy-target="prompt-2">Copy Prompt</button>
+        </div>
+        <pre class="code-body" id="prompt-2">Now rewrite the experience bullets on my resume using the STAR framework (Situation, Task, Action, Result) tailored to the job description above, so each bullet proves what I achieved instead of just listing daily duties.
+
+Strict rules:
+1. Keep every bullet to 1–2 concise lines starting with a strong action verb.
+2. Naturally weave in ONLY the truthful missing keywords from your previous list that genuinely fit my real background.
+3. DO NOT fabricate metrics, percentages, job titles, or tools. Where a real number would make a bullet stronger, insert [ADD METRIC: e.g., % saved / users served / revenue] and ask me for my actual figures at the end.
+4. Show each bullet as Before -&gt; After so I can verify every claim.</pre>
+      </div>
+
+      <div class="callout">
+        <strong>Pro tip:</strong> Reply with your real numbers for any <span style="color:#1DCD9F;font-family:var(--font-mono);">[ADD METRIC]</span> placeholders before running Cheat Code #3.
+      </div>
+    </section>
+
+    <!-- Cheat Code 3 -->
+    <section class="section" id="code-3">
+      <div class="section-head">
+        <div>
+          <h2>Run a Rough ATS Scanner Score Before You Apply</h2>
+        </div>
+        <span class="step-tag">CHEAT CODE 03</span>
+      </div>
+      <p class="lead">
+        Once you update your resume with your real STAR bullets, paste the updated version back in and ask ChatGPT to grade it like a strict ATS + hiring manager.
+      </p>
+
+      <div class="code-card">
+        <div class="code-bar">
+          <span class="code-title">Prompt 3 — Rough ATS Score &amp; Prioritized Fixes</span>
+          <button class="copy-btn" type="button" data-copy-target="prompt-3">Copy Prompt</button>
+        </div>
+        <pre class="code-body" id="prompt-3">Act like a strict Applicant Tracking System (ATS) and a hiring manager for this exact job description. Evaluate my updated resume below and give me:
+
+1. A rough ATS match score out of 100 (with a short breakdown across Keyword Match, Relevant Impact/STAR Proof, Title/Seniority Alignment, and Formatting Clarity).
+2. Any remaining high-priority missing keywords or weak bullets that could hurt screening.
+3. The top 5 highest-impact edits I should make in the next 10 minutes before clicking Apply.
+4. Any formatting traps that break ATS parsers (tables, columns, graphics, inconsistent date formats).
+
+=== UPDATED RESUME ===
+[PASTE YOUR UPDATED RESUME HERE]</pre>
+      </div>
+
+      <div class="callout">
+        <strong>Honest ATS note:</strong> Real company scanners (Workday, Greenhouse, Lever, Taleo) each parse resumes differently — ChatGPT's score is a practical rough sanity check to catch obvious gaps, not an official employer score.
+      </div>
+    </section>
+
+    <!-- Bonus Cheat Code 4 -->
+    <section class="section" id="bonus">
+      <div class="section-head">
+        <div>
+          <h2>Bonus #4: Pre-Fill Applications with Work Mode / Agent</h2>
+        </div>
+        <span class="step-tag">BONUS</span>
+      </div>
+      <p class="lead">
+        When you switch on <strong>Work Mode / Agent mode</strong> in ChatGPT, it can navigate repetitive application portals and draft/fill in standard fields for you — while stopping before Submit so you review every single answer.
+      </p>
+
+      <ol class="steps">
+        <li><span class="num">1</span><span>Open ChatGPT on a plan that includes <strong>Work Mode / Agent mode</strong> (Plus, Pro, or Business/Enterprise) and upload your final updated PDF resume.</span></li>
+        <li><span class="num">2</span><span>Paste the prompt below with the job application URL and your standard profile details (work authorization, location, portfolio/LinkedIn URL).</span></li>
+        <li><span class="num">3</span><span><strong>Always pause before Submit:</strong> inspect every pre-filled text box, verify your attached resume file, answer any sensitive/login steps yourself, and press Submit manually.</span></li>
+      </ol>
+
+      <div class="code-card">
+        <div class="code-bar">
+          <span class="code-title">Bonus Prompt — Work Mode / Agent Application Pre-Fill (Review-First)</span>
+          <button class="copy-btn" type="button" data-copy-target="prompt-4">Copy Prompt</button>
+        </div>
+        <pre class="code-body" id="prompt-4">Use Work Mode / Agent mode to open this job application URL and pre-fill the form using ONLY the facts from my uploaded resume and the profile details below:
+
+Application URL: [PASTE JOB APPLICATION URL]
+Location / Work Authorization: [YOUR DETAILS]
+LinkedIn / Portfolio: [YOUR LINKS]
+Notice Period / Earliest Start: [YOUR AVAILABILITY]
+
+Strict guardrails:
+1. Fill standard contact, work history, education, and short-answer fields accurately without inventing any facts.
+2. If the portal asks for login credentials, CAPTCHA, salary expectations not listed above, or demographic/EEO questions, pause and ask me to complete them.
+3. DO NOT click Submit. Stop on the final review screen and summarize every field you filled so I can review and submit it myself.</pre>
+      </div>
+    </section>
+
+    <!-- Honest Plan Breakdown -->
+    <section class="section" id="plans">
+      <div class="section-head">
+        <div>
+          <h2>Which ChatGPT Plan Do You Need?</h2>
+        </div>
+        <span class="step-tag">HONEST PLANS</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ChatGPT Plan</th>
+              <th>Cheat Codes 1–3 (Prompts)</th>
+              <th>Bonus #4 (Work Mode / Agent)</th>
+              <th>Price (Verified Dec 2026)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="ChatGPT Plan"><strong>ChatGPT Free</strong></td>
+              <td data-label="Cheat Codes 1–3"><span class="yes">Yes</span></td>
+              <td data-label="Bonus #4 (Work Mode)"><span class="no">No</span></td>
+              <td data-label="Price">$0/mo</td>
+            </tr>
+            <tr>
+              <td data-label="ChatGPT Plan"><strong>ChatGPT Go</strong></td>
+              <td data-label="Cheat Codes 1–3"><span class="yes">Yes</span></td>
+              <td data-label="Bonus #4 (Work Mode)"><span class="no">No</span></td>
+              <td data-label="Price">$8/mo</td>
+            </tr>
+            <tr>
+              <td data-label="ChatGPT Plan"><strong>ChatGPT Plus</strong></td>
+              <td data-label="Cheat Codes 1–3"><span class="yes">Yes</span></td>
+              <td data-label="Bonus #4 (Work Mode)"><span class="yes">Yes</span></td>
+              <td data-label="Price">$20/mo</td>
+            </tr>
+            <tr>
+              <td data-label="ChatGPT Plan"><strong>ChatGPT Pro / Business</strong></td>
+              <td data-label="Cheat Codes 1–3"><span class="yes">Yes</span></td>
+              <td data-label="Bonus #4 (Work Mode)"><span class="yes">Yes (higher limits)</span></td>
+              <td data-label="Price">$25/seat/mo (Business) · $100–$500/mo (Pro tiers)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer>
+      <div>Built by <strong style="color:#FFFFFF;">@kiru.tech</strong> · Katalyst Productions</div>
+      <div class="footer-links">
+        <a href="https://chatgpt.com" target="_blank" rel="noopener noreferrer">Open ChatGPT</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch (_) {}
+      document.body.removeChild(ta);
+    }
+
+    document.querySelectorAll("[data-copy-target]").forEach((btn) => {
+      const orig = btn.textContent;
+      btn.addEventListener("click", async () => {
+        const el = document.getElementById(btn.getAttribute("data-copy-target"));
+        if (!el) return;
+        const text = el.textContent.trim();
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(text);
+          } else {
+            fallbackCopy(text);
+          }
+        } catch (_) {
+          fallbackCopy(text);
+        }
+        btn.textContent = "Copied!";
+        btn.classList.add("copied");
+        setTimeout(() => {
+          btn.textContent = orig;
+          btn.classList.remove("copied");
+        }, 1800);
+      });
+    });
+  </script>
+</body>
+</html>
